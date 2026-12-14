@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Profile Card</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+    }
+
+    #profileCard {
+      width: 340px;
+      padding: 32px 24px;
+      background-color: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+      transition: all 0.35s ease;
+    }
+
+    #profileImage {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid #6366f1;
+      padding: 3px;
+      background-color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    #profileName {
+      margin: 8px 0 4px;
+      font-size: 1.5rem;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    #profileRole {
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #profileBio {
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(99, 102, 241, 0.35);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #toggleStatusBtn {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    }
+
+    #toggleStatusBtn:hover {
+      box-shadow: 0 6px 15px rgba(14, 165, 233, 0.35);
+    }
+
+    #profileCard.active-status {
+      background: linear-gradient(145deg, #064e3b 0%, #1e293b 100%);
+      border-color: #10b981;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
+    }
+
+    #profileCard.active-status #profileImage {
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="profileCard">
+    <img id="profileImage" src="https://placehold.co/110x110/6366f1/ffffff?text" alt="Profile Picture">
+    <h2 id="profileName">John Doe</h2>
+    <p id="profileRole">Software Developer</p>
+    <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+    <div class="button-group">
+      <button id="updateNameBtn">Update Name</button>
+      <button id="updateRoleBtn">Update Role</button>
+      <button id="updateBioBtn">Update Bio</button>
+      <button id="toggleStatusBtn">Toggle Status</button>
+      <button id="changeImageBtn">Change Image</button>
+    </div>
+  </div>
+
+  <script>
+    const profileCard = document.getElementById('profileCard');
+    const profileImage = document.getElementById('profileImage');
+    const profileName = document.getElementById('profileName');
+    const profileRole = document.getElementById('profileRole');
+    const profileBio = document.getElementById('profileBio');
+
+    const updateNameBtn = document.getElementById('updateNameBtn');
+    const updateRoleBtn = document.getElementById('updateRoleBtn');
+    const updateBioBtn = document.getElementById('updateBioBtn');
+    const toggleStatusBtn = document.getElementById('toggleStatusBtn');
+    const changeImageBtn = document.getElementById('changeImageBtn');
+
+    updateNameBtn.addEventListener('click', function() {
+      const newName = prompt('Enter a new name:');
+      if (newName) {
+        profileName.textContent = newName;
+      }
+    });
+
+    updateRoleBtn.addEventListener('click', function() {
+      const newRole = prompt('Enter a new role:');
+      if (newRole) {
+        profileRole.textContent = newRole;
+      }
+    });
+
+    updateBioBtn.addEventListener('click', function() {
+      const newBio = prompt('Enter a new bio:');
+      if (newBio) {
+        profileBio.textContent = newBio;
+      }
+    });
+
+    toggleStatusBtn.addEventListener('click', function() {
+      profileCard.classList.toggle('active-status');
+    });
+
+    changeImageBtn.addEventListener('click', function() {
+      const newImageUrl = prompt('Enter a new image URL:');
+      if (newImageUrl) {
+        profileImage.src = newImageUrl;
+      }
+    });
+  </script>
+</body>
+</html>
